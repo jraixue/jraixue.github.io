@@ -1,6 +1,7 @@
 const STORE='jin-study-plan-full-v3';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const AUTH_SESSION='jin-study-plan-editor-session';
+const PASSWORD_SHA256='803bd48d3ce9dc3d999f8004f542e3c90408847ccdce5688e005ba16f1417602';
 let isEditor=sessionStorage.getItem(AUTH_SESSION)==='yes';
 function applyEditMode(){
   $('#access-status').textContent=isEditor?'教师已登录 · 本机保存':'访客浏览';
@@ -64,6 +65,6 @@ $('#save-task').onclick=e=>{e.preventDefault();if(!isEditor)return;const f=new F
 $('#task-form').addEventListener('submit',e=>e.preventDefault());$('#add-library').onclick=()=>{if(!isEditor)return;data.itemLibrary.push({category:'自主学习',item:'新事项',suggestedMinutes:30,weeklyGoal:1,requirement:''});persist();renderOverview();applyEditMode()};
 $('#theme-button').onclick=()=>{const themes=['orange','jade','cyber'];let i=(themes.indexOf(document.documentElement.dataset.theme)+1)%themes.length;document.documentElement.dataset.theme=themes[i]};$('#export-button').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='学习计划备份.json';a.click();URL.revokeObjectURL(url)};
 $('#login-button').onclick=()=>{if(isEditor){isEditor=false;sessionStorage.removeItem(AUTH_SESSION);if($('#task-dialog').open)$('#task-dialog').close();applyEditMode()}else{$('#login-error').textContent='';$('#login-dialog').showModal()}};
-$('#login-form').addEventListener('submit',e=>{e.preventDefault();const form=new FormData(e.currentTarget),username=String(form.get('username')).trim(),password=String(form.get('password'));if(username==='dora'&&password==='111323'){isEditor=true;sessionStorage.setItem(AUTH_SESSION,'yes');$('#login-dialog').close();e.currentTarget.reset();$('#login-error').textContent='';applyEditMode()}else{$('#login-error').textContent='用户名或密码不正确，请重试。';form.get('password')?.select?.()}});
+$('#login-form').addEventListener('submit',async e=>{e.preventDefault();const form=new FormData(e.currentTarget),username=String(form.get('username')).trim(),password=String(form.get('password')),digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(password)),passwordHash=[...new Uint8Array(digest)].map(byte=>byte.toString(16).padStart(2,'0')).join('');if(username==='dora'&&passwordHash===PASSWORD_SHA256){isEditor=true;sessionStorage.setItem(AUTH_SESSION,'yes');$('#login-dialog').close();e.currentTarget.reset();$('#login-error').textContent='';applyEditMode()}else{$('#login-error').textContent='用户名或密码不正确，请重试。';$('#login-form [name="password"]').select()}});
 new MutationObserver(applyEditMode).observe(document.body,{childList:true,subtree:true});
 load();
