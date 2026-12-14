@@ -8,7 +8,7 @@
 <body>
 <div class="scene" aria-hidden="true"><div class="sun"></div><div class="horizon"></div></div>
 <main class="shell">
-  <header class="topbar"><div><p class="eyebrow">JIN STUDY JOURNAL</p><h1>学习计划</h1><p class="subtitle">金雨橙 · 每一步认真完成，都会留下成长的痕迹。</p></div><div class="top-actions"><button id="theme-button" class="quiet">主题</button><button id="export-button" class="quiet">导出数据</button></div></header>
+  <header class="topbar"><div><p class="eyebrow">JIN STUDY JOURNAL</p><h1>学习计划</h1><p class="subtitle">金雨橙 · 每一步认真完成，都会留下成长的痕迹。</p></div><div class="top-actions"><span id="access-status" class="access-status">访客浏览</span><button id="login-button" class="quiet">教师登录</button><button id="theme-button" class="quiet">主题</button><button id="export-button" class="quiet">导出数据</button></div></header>
   <nav class="tabs"><button class="tab active" data-view="overview">指南与总览</button><button class="tab" data-view="daily">每日计划</button></nav>
   <section id="overview-view" class="view active">
     <div class="intro glass"><div><span class="eyebrow">指南与总览</span><h2>把一周的学习节奏，安排得清楚一些</h2><p>本页看全局：今日概览、本周打卡、事项库。每天的具体安排与打卡，请到「每日计划」里操作。</p></div><div class="week-select"><label for="week-picker">查看周次</label><input id="week-picker" type="week" /></div></div>
@@ -24,7 +24,8 @@
     <div class="daily-summary glass" id="daily-summary"></div>
   <article class="glass daily-table-card"><div class="table-scroll"><table class="daily-table"><thead><tr><th>日期 / 星期</th><th>类别</th><th>事项</th><th>计划时长<br>(分)</th><th>完成情况</th><th>实际用时<br>(分)</th><th>需家长协助</th><th>备注</th><th>要求说明</th><th></th></tr></thead><tbody id="daily-body"></tbody></table></div><div class="table-foot"><span id="visible-count"></span><div><button id="undo-delete" class="soft-button" disabled>撤销删除</button> <button id="add-task-bottom" class="soft-button">＋ 再添加一项</button></div></div></article>
   </section>
-  <footer><span>学习计划数据保存在此浏览器中</span><span id="save-status">已载入原表数据</span></footer>
+  <footer><span>学习计划数据仅保存在当前设备的浏览器中；此登录为演示级前端限制</span><span id="save-status">已载入原表数据</span></footer>
 </main><dialog id="task-dialog"><form method="dialog" id="task-form"><h3>添加学习任务</h3><label>日期<input name="date" type="date" required /></label><label>类别<select name="category"><option>学校作业</option><option>自主学习</option></select></label><label>事项<input name="item" list="item-options" required /></label><datalist id="item-options"></datalist><div class="dialog-actions"><button class="quiet" value="cancel">取消</button><button class="primary" id="save-task" value="default">添加</button></div></form></dialog>
+<dialog id="login-dialog"><form method="dialog" id="login-form"><p class="eyebrow">TEACHER ACCESS</p><h3>教师登录</h3><p class="login-note">访客可以浏览；登录后可编辑并保存本机数据。</p><label>用户名<input name="username" autocomplete="username" required /></label><label>密码<input name="password" type="password" autocomplete="current-password" required /></label><p id="login-error" class="login-error" aria-live="polite"></p><div class="dialog-actions"><button class="quiet" value="cancel">取消</button><button class="primary" id="login-submit" value="default">登录</button></div></form></dialog>
 <script src="./app.js"></script>
 </body></html>
