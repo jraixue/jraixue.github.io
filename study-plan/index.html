@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="orange">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="金雨橙学习计划与每日打卡" /><title>学习计划 · 金雨橙</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="scene" aria-hidden="true"><div class="sun"></div><div class="horizon"></div></div>
+<main class="shell">
+  <header class="topbar"><div><p class="eyebrow">JIN STUDY JOURNAL</p><h1>学习计划</h1><p class="subtitle">金雨橙 · 每一步认真完成，都会留下成长的痕迹。</p></div><div class="top-actions"><button id="theme-button" class="quiet">主题</button><button id="export-button" class="quiet">导出数据</button></div></header>
+  <nav class="tabs"><button class="tab active" data-view="overview">指南与总览</button><button class="tab" data-view="daily">每日计划</button></nav>
+  <section id="overview-view" class="view active">
+    <div class="intro glass"><div><span class="eyebrow">指南与总览</span><h2>把一周的学习节奏，安排得清楚一些</h2><p>本页看全局：今日概览、本周打卡、事项库。每天的具体安排与打卡，请到「每日计划」里操作。</p></div><div class="week-select"><label for="week-picker">查看周次</label><input id="week-picker" type="week" /></div></div>
+    <div class="overview-grid">
+      <article class="glass summary-card"><div class="card-head"><div><p class="eyebrow">TODAY OVERVIEW</p><h3>今日概览</h3></div><input id="overview-date" type="date" /></div><div class="summary-metrics" id="today-metrics"></div><div class="chart-wrap"><div class="chart-title"><span>本周每日完成率</span><small>完成项 / 计划项</small></div><div id="weekly-chart" class="bar-chart" role="img" aria-label="本周每日任务完成率柱状图"></div></div></article>
+      <article class="glass week-card"><div class="card-head"><div><p class="eyebrow">WEEKLY CHECK-IN</p><h3 id="week-heading">本周打卡</h3></div><span id="week-badge" class="badge">—</span></div><div class="week-table-wrap"><table class="week-table"><thead><tr><th>项目</th><th>周一</th><th>周二</th><th>周三</th><th>周四</th><th>周五</th><th>周六</th><th>周日</th><th>合计</th></tr></thead><tbody id="week-table-body"></tbody></table></div><div class="week-foot" id="week-foot"></div></article>
+    </div>
+    <article class="glass library"><div class="card-head"><div><p class="eyebrow">STUDY LIBRARY</p><h3>学习事项库</h3><p class="hint">每周目标和建议时长可直接修改；事项库会影响新增计划的默认时长与要求说明。</p></div><button id="add-library" class="primary">＋ 添加事项</button></div><div class="table-scroll"><table class="library-table"><thead><tr><th>类别</th><th>事项</th><th>建议分钟</th><th>每周目标</th><th>本周完成</th><th>达成率</th><th>还差</th><th>当日安排</th><th>要求说明</th><th></th></tr></thead><tbody id="library-body"></tbody></table></div></article>
+  </section>
+  <section id="daily-view" class="view">
+    <article class="glass guide"><div class="guide-icon">橙</div><div><p class="eyebrow">HOW TO USE</p><h3>每日计划使用说明</h3><pre id="daily-guide"></pre></div></article>
+    <div class="daily-toolbar"><div><p class="eyebrow">DAILY CHECKLIST</p><h2>每日计划</h2></div><div class="toolbar-actions"><label>日期 <input id="daily-date" type="date" /></label><select id="filter-category"><option value="全部">全部类别</option><option>学校作业</option><option>自主学习</option></select><select id="filter-status"><option value="全部">全部状态</option><option>未开始</option><option>进行中</option><option>✔已完成</option><option>顺延</option></select><button id="add-task" class="primary">＋ 添加任务</button></div></div>
+    <div class="daily-summary glass" id="daily-summary"></div>
+  <article class="glass daily-table-card"><div class="table-scroll"><table class="daily-table"><thead><tr><th>日期 / 星期</th><th>类别</th><th>事项</th><th>计划时长<br>(分)</th><th>完成情况</th><th>实际用时<br>(分)</th><th>需家长协助</th><th>备注</th><th>要求说明</th><th></th></tr></thead><tbody id="daily-body"></tbody></table></div><div class="table-foot"><span id="visible-count"></span><div><button id="undo-delete" class="soft-button" disabled>撤销删除</button> <button id="add-task-bottom" class="soft-button">＋ 再添加一项</button></div></div></article>
+  </section>
+  <footer><span>学习计划数据保存在此浏览器中</span><span id="save-status">已载入原表数据</span></footer>
+</main><dialog id="task-dialog"><form method="dialog" id="task-form"><h3>添加学习任务</h3><label>日期<input name="date" type="date" required /></label><label>类别<select name="category"><option>学校作业</option><option>自主学习</option></select></label><label>事项<input name="item" list="item-options" required /></label><datalist id="item-options"></datalist><div class="dialog-actions"><button class="quiet" value="cancel">取消</button><button class="primary" id="save-task" value="default">添加</button></div></form></dialog>
+<script src="./app.js"></script>
+</body></html>
